@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/omarchy/omarchy/main/schemas/plugin.json",
+  "schemaVersion": 1,
+  "id": "bigmanai.monitor",
+  "name": "BigManAI Monitor",
+  "version": "1.0.0",
+  "author": "bigman121-stack",
+  "description": "Consolidated BigManAI status dashboard in the Omarchy bar: server health and uptime, weather, GitHub status, and recent service logs.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "BigManAI Monitor",
+    "description": "Shows BigManAI server health, weather, GitHub, and log summary in one popup. Left click opens the dashboard, right click opens the hub, and middle click refreshes.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "refreshIntervalSec": 60,
+      "monitoringEnabled": true,
+      "githubRepo": "bigman121-stack/bigmanai",
+      "weatherLatitude": -37.8136,
+      "weatherLongitude": 144.9631
+    },
+    "schema": [
+      {
+        "key": "monitoringEnabled",
+        "type": "boolean",
+        "label": "Enable periodic monitoring",
+        "defaultValue": true,
+        "description": "Allow periodic background status checks. You can still refresh manually from the popup."
+      },
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 30,
+        "max": 300,
+        "step": 30,
+        "defaultValue": 60,
+        "description": "How often to refresh the dashboard while the widget is visible."
+      },
+      {
+        "key": "githubRepo",
+        "type": "string",
+        "label": "GitHub repository (owner/repo)",
+        "defaultValue": "bigman121-stack/bigmanai",
+        "description": "Repository to inspect alongside GitHub's platform status. Private repos are read through your local GitHub CLI (gh) sign-in when available."
+      }
+    ]
+  }
+}
